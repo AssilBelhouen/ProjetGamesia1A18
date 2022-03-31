@@ -1,5 +1,5 @@
-#ifndef PERSON_H
-#define	PERSON_H
+#ifndef person_H
+#define person_H
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -7,27 +7,32 @@
 #include <SDL/SDL_image.h>
 #include <SDL/SDL_ttf.h>
 
+//*
 typedef struct pos pos;
 struct pos{
 SDL_Rect posimg;
-pos*next,*before;
-}*list;
+pos*loop,*UP,*DOWN;
+};
+//*
+typedef struct imgdirect imgdirect;
+struct imgdirect{
+SDL_Surface*img;
+imgdirect*left,*right;
+};
+typedef struct Personne Personne;
+struct Personne
+{
+imgdirect*direction;
+pos*posimg;
 
-typedef struct person person;
-struct person{
-SDL_Surface*leftimg,*rightimg,*currentimg,*health_bar;
-list stand,run,crouch,jump;
+SDL_Surface*health_bar;
 SDL_Rect poscreen,posbar;
-int direction,life,score,hit;
-
+int life,lifemax,score,hit;
 float accx,Vx;
-}
-
+};
 void initPerso(Personne*P);
-void afficherPerso(Personne pnSDL_Surface*screen);
-void deplacerPerso(Personne*p,Unit32*dt);
-void animerPerso(Personne*P);
-void saut(Personne*P,Unit32*dt);
-void liberer(Personne*P);
-void liberer_list(*list);
+void liberepersonne(Personne**P);
+void direction(imgdirect*img);
+void posimg(pos*p);
+//*/
 #endif
