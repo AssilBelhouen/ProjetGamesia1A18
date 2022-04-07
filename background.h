@@ -14,7 +14,6 @@ typedef struct background{
 
 	SDL_Surface *afficher_background;
 	SDL_Rect pos_background;
-	SDL_Rect pos_background2;
 	SDL_Surface *calque_background;
         SDL_Rect position;
 }background;
