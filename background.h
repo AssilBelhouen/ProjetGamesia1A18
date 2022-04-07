@@ -24,7 +24,6 @@ typedef struct background{
 	void initialiser_background(background *bckg);
  	void afficher_background(background bckg,SDL_Surface *ecran);
         void scrolling (perso *perso,background *bckg, int co);
-	void afficher_objet(objet *chouka,SDL_Surface *ecran, hero leon);
         int collision_Parfaite(SDL_Surface *calque,SDL_Surface *perso,SDL_Rect posperso,SDL_Rect posmap);
 	void scrolling(perso *perso,background *bckg,int co );
 	SDL_Color GetPixel(SDL_Surface *surface,int x,int y);
