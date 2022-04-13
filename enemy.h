@@ -1,21 +1,32 @@
-#ifndef ENEMY_H
-#define ENEMY_H
-#include <SDL.SDL.h>
+#ifndef enemy_H_INCLUDED
+#define enemy_H_INCLUDED
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <SDL/SDL.h>
+#include <stdbool.h>
+#include <math.h>
 #include <SDL/SDL_image.h>
-#include <SDL/SDL_mixer.h>
 #include <SDL/SDL_ttf.h>
-typedef struct enemy
-{SDL_Rect pos_enemy;
-SDL_Surface *img
+#include <SDL/SDL_mixer.h>
+typedef struct
+{
+  SDL_Surface *image[2][4];
+  int i,j;
+  SDL_Rect position1;
+  SDL_Rect position2;
+  int direction;
+}Enemy;
+typedef struct perso
+{SDL_Rect pos;
 
 
-}enemy;
-void init_enemy(enemy*e)  ;
-void show_enemy(enemy e, SDL_Surface * screen) ;
-void animate_enemy( enemy * e);
-void move_enemy( Ennemi * e);
-int collisionBB( personne p, Ennemi e) ;
-void deplacerIA( Ennemi * e, SDL_Rect posPerso);
+}perso;
+
+Enemy InitEnemy(Enemy *E,int x,int y);
+void  AfficherEnemy(Enemy E,SDL_Surface *screen);
+Enemy AnimerEnemy(Enemy *E);
+Enemy deplacer(Enemy *E);
+int collisionBB(Enemy E, perso P);
+
 #endif
