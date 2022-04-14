@@ -4,8 +4,9 @@
 #include <SDL/SDL_image.h>
 #include <SDL/SDL_mixer.h>
 #include <SDL/SDL_ttf.h>
-#include "Enemy.h"
-Enemy InitEnemy(Enemy *E,int x,int y){
+#include "enemy.h"
+#include "h.h"
+Enemy InitEnemy(Enemy *E){
 int i,j;
 char enemy[20];
     for(i=0;i<2;i++){
@@ -15,8 +16,8 @@ char enemy[20];
     }}
     E->i=0;
     E->j=0;
-    E->position1.x=x;
-    E->position1.y=y;
+    E->position1.x=400;
+    E->position1.y=420;
 return *E; }
 
 void AfficherEnemy(Enemy E, SDL_Surface * screen){
@@ -29,11 +30,11 @@ SDL_Delay(100);
     E->j=1;
 return *E;    
 }
-Enemy deplacer(Enemy *E)
+Enemy deplacer(Enemy *E,int x)
 {int r;
-if(E->position1.x>900)
+if(E->position1.x>800-x)
 E->direction=1;
-if(E->position1.x<600)
+if(E->position1.x<600-x)
 E->direction=0;
 if (E->direction==0)
 {r =rand() % (60) + 20;
@@ -45,9 +46,9 @@ E->position1.x-=r;
 E->i=1;}
   return *E;
 }
-int collisionBB(Enemy E, perso P)
+int collisionBB(Enemy E,person p)
 {int collision;
-if ((P.pos.x +p.w< E.position1.x)||(P.pos.x>E.position1.x+100)||(P.pos.y+p.h<E.position1.y)||(P.pos.y>E.position1.y + 100))
+if ((p.poscreen.x +p.poscreen.w< E.position1.x)||(p.poscreen.x>E.position1.x+100)||(p.poscreen.y+p.poscreen.h<E.position1.y)||(p.poscreen.y>E.position1.y + 100))
 collision =0;
 else collision=1;
 return collision;}

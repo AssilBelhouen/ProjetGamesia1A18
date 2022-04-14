@@ -9,6 +9,7 @@
 #include <SDL/SDL_image.h>
 #include <SDL/SDL_ttf.h>
 #include <SDL/SDL_mixer.h>
+#include "h.h"
 typedef struct
 {
   SDL_Surface *image[2][4];
@@ -16,16 +17,12 @@ typedef struct
   SDL_Rect position1;
   int direction;
 }Enemy;
-typedef struct perso
-{SDL_Rect pos;
 
 
-}perso;
-
-Enemy InitEnemy(Enemy *E,int x,int y);
+Enemy InitEnemy(Enemy *E);
 void  AfficherEnemy(Enemy E,SDL_Surface *screen);
 Enemy AnimerEnemy(Enemy *E);
-Enemy deplacer(Enemy *E);
-int collisionBB(Enemy E, perso P);
+Enemy deplacer(Enemy *E,int x);
+int collisionBB(Enemy E,person p);
 
 #endif
