@@ -17,11 +17,11 @@ char enemy[20];
     E->j=0;
     E->position1.x=x;
     E->position1.y=y;
-return *E; 
-}
+return *E; }
+
 void AfficherEnemy(Enemy E, SDL_Surface * screen){
-    SDL_BlitSurface(E.image[E.i][E.j],NULL,screen,&E.position1);
-}
+    SDL_BlitSurface(E.image[E.i][E.j],NULL,screen,&E.position1);}
+
 Enemy AnimerEnemy (Enemy *E){  
     E->j++;
 SDL_Delay(100);
@@ -36,29 +36,18 @@ E->direction=1;
 if(E->position1.x<600)
 E->direction=0;
 if (E->direction==0)
-{
-
-r =rand() % (60) + 20;
+{r =rand() % (60) + 20;
 E->position1.x+=r;
 E->i=0;}
 else
-{
-
-r =rand() % (60) + 20;
-
+{r =rand() % (60) + 20;
 E->position1.x-=r;
 E->i=1;}
   return *E;
 }
 int collisionBB(Enemy E, perso P)
 {int collision;
-if ((P.pos.x +100< E.position1.x)||(P.pos.x>E.position1.x+E.position1.w)||(P.pos.y+100<E.position1.y)||(P.pos.y>E.position1.y + E.position1.h))
+if ((P.pos.x +p.w< E.position1.x)||(P.pos.x>E.position1.x+100)||(P.pos.y+p.h<E.position1.y)||(P.pos.y>E.position1.y + 100))
 collision =0;
 else collision=1;
-
-
-
-
-
-
 return collision;}

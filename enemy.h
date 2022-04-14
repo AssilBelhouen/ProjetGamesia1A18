@@ -14,7 +14,6 @@ typedef struct
   SDL_Surface *image[2][4];
   int i,j;
   SDL_Rect position1;
-  SDL_Rect position2;
   int direction;
 }Enemy;
 typedef struct perso
