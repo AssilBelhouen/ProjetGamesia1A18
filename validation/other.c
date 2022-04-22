@@ -242,11 +242,11 @@ void animation(Personne*P,int dt){
 	else P->posimg=P->posimg->next;}
 }	
 int recherche(cellule*neud,cellule*rch){
-	cellule*aux=neud;int i=0;
+	cellule*aux=neud;
 /*if(neud)while(neud->next!=aux){printf("test %d\t\n",i++);
 		if(neud==rch){printf("\t\tfound\n");return 1;}neud=neud->next;}
 	return 0;}*/
 	if(neud)do{
-		neud=neud->next;printf("\t%d\n",i++);}while(neud->next!=aux);
+		neud=neud->next;}while(neud->next!=aux);
 		if(neud==aux)return 1;return 0;
 	}
