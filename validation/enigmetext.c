@@ -5,7 +5,7 @@
 #include <SDL/SDL_image.h>
 #include <SDL/SDL_mixer.h>
 #include <SDL/SDL_ttf.h>
-#include "enigme.h"
+#include "enigmet.h"
 #include <time.h>
 #include <math.h>
 #define nombre_de_question 4

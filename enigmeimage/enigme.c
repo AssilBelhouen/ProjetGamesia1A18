@@ -140,8 +140,8 @@ SDL_Rect pos;
         pos_passfail.x=0;
         pos_passfail.y=0; 
 
-	SDL_Surface *pass=IMG_Load("pass.png");	
-	SDL_Surface *fail=IMG_Load("failed.png");	
+	SDL_Surface *pass=IMG_Load("./img/pass.png");	
+	SDL_Surface *fail=IMG_Load("./img/failed.png");	
 
 
 

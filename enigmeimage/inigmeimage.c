@@ -80,7 +80,7 @@ r=-1;
 afficher_resultat (screen,s,r,&e) ;
 if(i%50==0)
 afficher_chrono(&e,screen,i/50);	
-SDL_Delay(10);	
+SDL_Delay(50);	
 }
       SDL_FreeSurface(screen);
       SDL_Quit();

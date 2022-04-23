@@ -1,5 +1,6 @@
 #include "person.h"
 #include "enemy.h"
+#include "enigme.h"
 int main(){
 SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO);
 SDL_Surface*window=SDL_SetVideoMode(1320,576,32,SDL_HWSURFACE);
@@ -7,6 +8,7 @@ SDL_WM_SetCaption("alphat test",NULL);
 TTF_Init();
 Uint32 startloop,timer;
 Personne P;
+int temp=0;
 init_P(&P,window);
 int loop=1,FPS,col;
  Enemy E=InitEnemy(&E);
@@ -59,6 +61,7 @@ while(loop){
             E=AnimerEnemy(&E);
 	        E=deplacer(&E,x);
 collisionenemy=collisionBB(E,P);
+	if(P.poscreen.x>500&&!temp){enigmeimage();temp=1;window=SDL_SetVideoMode(1320,576,32,SDL_HWSURFACE);}
 	SDL_Flip(window);
 	if(1000/30<SDL_GetTicks()-startloop)printf("slow\n");
 	if(1000/30>SDL_GetTicks()-startloop){printf("%d\n",SDL_GetTicks()-startloop);
