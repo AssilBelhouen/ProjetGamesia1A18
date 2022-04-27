@@ -6,7 +6,7 @@
 #include <SDL/SDL.h>
 #include <SDL/SDL_image.h>
 #include <SDL/SDL_ttf.h>
-#include "background.h"
+
 //*
 
 //*
@@ -38,7 +38,11 @@ SDL_Surface*body,*health_bar,*empty_bar;
 SDL_Rect poscreen,posbar,temp;
 int life,lifemax,score,hit,stop,directmv;
 double accx,Vx,accy,Vy;
+Uint32 animetime;
 };
+
+#include "background.h"
+
 void init_P(Personne*P,SDL_Surface*screen);
 void afficher_P(Personne*P,SDL_Surface*window);
 void deplacer_p(Personne*P,int dt,background background);
@@ -46,7 +50,7 @@ void speed_P(Personne*P,int dt);
 void saut(Personne*P,int dt,SDL_Surface*screen);
 pos*init_pos();
 int recherche(cellule*neud,cellule*rch);
-void animation(Personne*P,int dt);
+void animation(Personne*P);
 void liberepersonne(Personne*P);
 int gravity(Personne P,background*calque);
 int collmove(Personne P,background*calque);

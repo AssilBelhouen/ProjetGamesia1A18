@@ -42,13 +42,13 @@ pos.jump=malloc(sizeof(cellule));
 	cellule->posimg.x=40%10*picture->w/10;
 	cellule->posimg.y=40/10*picture->h/5;
 	cellule->posimg.h=picture->h/5;
-	cellule->posimg.w=picture->w/10-10;
+	cellule->posimg.w=picture->w/10-5;
 	i=41;
 	while(i<46){
 		temp=malloc(sizeof(cellule));
 		temp->posimg.x=(i%10)*picture->w/10;
 		temp->posimg.y=(i++/10)*picture->h/5;
-		temp->posimg.w=picture->w/10-20;
+		temp->posimg.w=picture->w/10-5;
 		temp->posimg.h=picture->h/5;
 		cellule->next=temp;
 		cellule=temp;
@@ -60,7 +60,7 @@ pos.down=malloc(sizeof(cellule));
 	cellule->posimg.h=picture->h/5;
 	cellule->posimg.w=picture->w/10;
 	i=47;
-	while(i<51){
+	while(i<50){
 		temp=malloc(sizeof(cellule));
 		temp->posimg.x=(i%10)*picture->w/10;
 		temp->posimg.y=(i/10)*picture->h/5;
@@ -86,14 +86,9 @@ char Path[][30]={"./source/logo.png","./source/pers.png","./source/heart.png",".
 		P->loop.pleft=posinitleft(P->loop.left);
 		P->loop.pright=P->loop.pleft;
 		P->body=P->loop.left;
-		//*
-		P->temp.x=0;
-		P->temp.y=0;
-		P->temp.w=90;
-		P->temp.h=101;
-		//*/
 		P->posimg=P->loop.pleft.stand;
 		P->life=P->lifemax;
+		P->animetime=0;
 		P->score=0;
 		P->hit=0;
 		P->accx=0;
@@ -119,9 +114,7 @@ void init_bg(background*backg,SDL_Surface*screen){
 	backg->camera.h=screen->h;
 }
 void afficher_P(Personne*P,SDL_Surface*window){
-//SDL_BlitSurface(P->body,&P->temp,window,&P->poscreen);
 SDL_BlitSurface(P->body,&P->posimg->posimg,window,&P->poscreen);
-int w;
 P->empty_bar->w*=P->lifemax;
 SDL_BlitSurface(P->empty_bar,NULL,window,&P->posbar);
 P->empty_bar->w/=P->lifemax;
@@ -131,7 +124,7 @@ P->health_bar->w/=P->life-1;
 }
 
 void afficher_bg(Personne*P,background*backg,SDL_Surface*screen){
-	if(backg->camera.x-P->poscreen.x<0)backg->camera.x-=P->poscreen.x-backg->camera.x;
+	if(backg->camera.x-P->poscreen.x<0)backg->camera.x-=P->poscreen.x;
 	SDL_BlitSurface(backg->body,NULL,screen,&backg->camera);
 }
 //*
@@ -186,11 +179,7 @@ aux=P->loop.pright.jump;
 while(P->loop.pright.jump&&P->loop.pright.jump->next!=aux){temp=P->loop.pright.jump;P->loop.pright.jump=P->loop.pright.jump->next;}
 aux=P->loop.pright.down;
 while(P->loop.pright.down&&P->loop.pright.down->next!=aux){temp=P->loop.pright.down;P->loop.pright.down=P->loop.pright.down->next;}
-
-
-
 }
-
 }
 //*
 int gravity(Personne P,background*calque){
@@ -204,11 +193,8 @@ int gravity(Personne P,background*calque){
 	pos+=calque->calque->format->BytesPerPixel*(2*P.poscreen.x+P.poscreen.w/3*i++);
 	memcpy(&col,pos,calque->calque->format->BytesPerPixel);
 	SDL_GetRGB(col,calque->calque->format,&color.r,&color.g,&color.b);
-	if(color.r==255&&color.g==255&&!color.b)
-		{//printf("%d%d%d\t",color.r,color.g,color.b);printf("\n");
-	return 1;}
-	}
-	return 0;
+	if(color.r==255&&color.g==255&&!color.b)return 1;
+	}return 0;
 }
 ///*/
 //*
@@ -223,30 +209,44 @@ int collmove(Personne P,background*calque){
 	pos+=calque->calque->format->BytesPerPixel*(2*P.poscreen.x+(P.directmv==1)*(P.poscreen.w+1)-1*(P.directmv==-1));
 	memcpy(&col,pos,calque->calque->format->BytesPerPixel);
 	SDL_GetRGB(col,calque->calque->format,&color.r,&color.g,&color.b);
-	if(color.r==255&&color.g==255&&!color.b){
-	return 1;}i++;}
+	if(color.r==255&&color.g==255&&!color.b)
+	return 1;i++;}
 	return 0;
 }
 //*/
 
-void animation(Personne*P,int dt){
+void animation(Personne*P){
 	if(P->directmv==-1)P->body=P->loop.right;
 	else if(P->directmv==1)P->body=P->loop.left;
-	if(P->Vy>0&&recherche(P->posimg,P->loop.pleft.down)){
-	P->posimg=P->posimg->next;
-	}else if(P->Vy>0)P->posimg=P->loop.pleft.down;
-	if(P->Vx&&!P->Vy){if(!recherche(P->posimg,P->loop.pleft.running))P->posimg=P->loop.pleft.running;else P->posimg=P->posimg->next;}
-	else if(!P->Vx&&!P->Vy){if(recherche(P->posimg,P->loop.pleft.stand))P->posimg=P->posimg->next;else P->posimg=P->loop.pleft.stand;}
-	else if(P->Vy<0)P->posimg=P->loop.pleft.jump;
-	else if(!P->Vy&&P->Vx){if(recherche(P->posimg,P->loop.pleft.running))P->posimg=P->loop.pleft.running;
-	else P->posimg=P->posimg->next;}
-}	
+	if(!P->Vy&&!P->Vx){
+		if(!recherche(P->posimg,P->loop.pleft.stand))
+			{P->posimg=P->loop.pleft.stand;P->animetime=SDL_GetTicks();}
+		else if(SDL_GetTicks()-P->animetime>300)
+			{P->posimg=P->posimg->next;P->animetime=SDL_GetTicks();}
+	}
+	else if(!P->Vy&&P->Vx){
+		if(!recherche(P->posimg,P->loop.pleft.running))
+			{P->posimg=P->loop.pleft.running;P->animetime=SDL_GetTicks();}
+		else if(SDL_GetTicks()-P->animetime>10)
+			{P->posimg=P->posimg->next;P->animetime=SDL_GetTicks();}
+	}
+	else if(P->Vy<0){
+		if(!recherche(P->posimg,P->loop.pleft.jump))
+			{P->posimg=P->loop.pleft.jump;P->animetime=SDL_GetTicks();}
+		else if(SDL_GetTicks()-P->animetime>200)
+			{P->posimg=P->posimg->next;P->animetime=SDL_GetTicks();}
+	}
+	else if(P->Vy>0){
+		if(!recherche(P->posimg,P->loop.pleft.down))
+			{P->posimg=P->loop.pleft.down;P->animetime=SDL_GetTicks();}
+		else if(SDL_GetTicks()-P->animetime>200)
+			{P->posimg=P->posimg->next;P->animetime=SDL_GetTicks();}
+	}
+}
+
 int recherche(cellule*neud,cellule*rch){
 	cellule*aux=neud;
-/*if(neud)while(neud->next!=aux){printf("test %d\t\n",i++);
-		if(neud==rch){printf("\t\tfound\n");return 1;}neud=neud->next;}
-	return 0;}*/
-	if(neud)do{
-		neud=neud->next;}while(neud->next!=aux);
-		if(neud==aux)return 1;return 0;
+	if(neud&&neud!=rch)do{
+		neud=neud->next;}while(neud!=aux&&neud!=rch);
+		if(neud==rch)return 1;return 0;
 	}

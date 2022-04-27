@@ -6,11 +6,11 @@ SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO);
 SDL_Surface*window=SDL_SetVideoMode(1320,576,32,SDL_HWSURFACE);
 SDL_WM_SetCaption("alphat test",NULL);
 TTF_Init();
-Uint32 startloop,timer;
+Uint32 startloop;
 Personne P;
 int temp=0;
 init_P(&P,window);
-int loop=1,FPS,col;
+int loop=1,FPS;
  Enemy E=InitEnemy(&E);
 SDL_Event event;
 int x,collisionenemy;
@@ -18,9 +18,7 @@ background background;
 init_bg(&background,window);
 if(!background.body||!background.calque){printf("error:failed to load background");return 0;}
 while(loop){
-	timer=SDL_GetTicks();
 	startloop=SDL_GetTicks();
-	col;
 	SDL_FillRect(window,NULL,SDL_MapRGB(window->format,0,0,0));	
 	while(SDL_PollEvent(&event)){
 		switch(event.type)
@@ -52,7 +50,7 @@ while(loop){
 	deplacer_p(&P,FPS,background);
 	saut(&P,FPS,window);
 
-	animation(&P,SDL_GetTicks()-timer);
+	animation(&P);
 	x=P.poscreen.x-background.camera.x;
 
 	afficher_bg(&P,&background,window);
@@ -64,8 +62,8 @@ collisionenemy=collisionBB(E,P);
 	if(P.poscreen.x>500&&!temp){enigmeimage();temp=1;window=SDL_SetVideoMode(1320,576,32,SDL_HWSURFACE);}
 	SDL_Flip(window);
 	if(1000/30<SDL_GetTicks()-startloop)printf("slow\n");
-	if(1000/30>SDL_GetTicks()-startloop){printf("%d\n",SDL_GetTicks()-startloop);
-	SDL_Delay(FPS);//printf("delay\n");
+	else{printf("%d\n",SDL_GetTicks()-startloop);
+	SDL_Delay(FPS-SDL_GetTicks()+startloop);//printf("delay\n");
 	}
 	
 }
